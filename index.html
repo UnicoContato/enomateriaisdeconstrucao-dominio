@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eno Madeiras e Materiais de Construção</title>
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="img/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="img/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="img/favicon-16x16.png"
+    />
+    <link rel="manifest" href="img/site.webmanifest" />
+    <link rel="shortcut icon" href="img/favicon.ico" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                orange: "#EA580C" /* Laranja vibrante da logo */,
+                yellow: "#F59E0B" /* Amarelo da logo */,
+                brown: "#5a3e36" /* Marrom (cor do texto ENO na logo) */,
+                dark: "#1a1a1a",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-gray-50 text-gray-800 font-sans antialiased">
+    <header
+      id="header"
+      class="fixed w-full z-50 bg-white shadow-md transition-all duration-300 top-0"
+    >
+      <div
+        class="container mx-auto px-6 py-3 flex justify-between items-center"
+      >
+        <a href="#" class="hover:opacity-90 transition">
+          <img
+            src="img/logo.jpg"
+            alt="Eno Madeiras"
+            class="h-16 md:h-20 w-auto object-contain"
+          />
+        </a>
+
+        <nav
+          class="hidden md:flex space-x-8 items-center font-medium text-brand-brown"
+        >
+          <a href="#inicio" class="hover:text-brand-orange transition"
+            >Início</a
+          >
+          <a href="#sobre" class="hover:text-brand-orange transition"
+            >Sobre Nós</a
+          >
+          <a href="#servicos" class="hover:text-brand-orange transition"
+            >Serviços</a
+          >
+          <a href="#galeria" class="hover:text-brand-orange transition"
+            >Galeria</a
+          >
+          <a href="#contato" class="hover:text-brand-orange transition"
+            >Contato</a
+          >
+
+          <a
+            href="https://wa.me/555400000000"
+            target="_blank"
+            class="bg-green-500 hover:bg-brand-orange text-white px-5 py-2 rounded-full flex items-center gap-2 transition shadow-lg transform hover:scale-105"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"
+              />
+            </svg>
+            <span>Consulte pelo WhatsApp</span>
+          </a>
+        </nav>
+
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden text-brand-brown focus:outline-none hover:text-brand-orange"
+        >
+          <svg
+            class="w-8 h-8"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16m-7 6h7"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white border-t p-4 flex flex-col space-y-4 shadow-lg"
+      >
+        <a
+          href="#inicio"
+          class="block text-brand-brown hover:text-brand-orange font-medium"
+          >Início</a
+        >
+        <a
+          href="#sobre"
+          class="block text-brand-brown hover:text-brand-orange font-medium"
+          >Sobre Nós</a
+        >
+        <a
+          href="#servicos"
+          class="block text-brand-brown hover:text-brand-orange font-medium"
+          >Serviços</a
+        >
+        <a
+          href="#galeria"
+          class="block text-brand-brown hover:text-brand-orange font-medium"
+          >Galeria</a
+        >
+        <a
+          href="#contato"
+          class="block text-brand-brown hover:text-brand-orange font-medium"
+          >Contato</a
+        >
+      </div>
+    </header>
+
+    <section
+      id="inicio"
+      class="relative h-screen flex items-center justify-center bg-cover bg-center"
+      style="background-image: url('img/1.jpeg')"
+    >
+      <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+        <h1
+          class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight"
+        >
+          Construindo sonhos em <span class="text-brand-orange">Ibirubá</span> e
+          região
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-200 mb-8 font-light">
+          Do transporte da madeira bruta à entrega da sua obra pronta.
+        </p>
+        <a
+          href="https://wa.me/555400000000"
+          class="inline-block bg-brand-orange hover:bg-orange-700 text-white font-bold py-4 px-8 rounded-lg transition duration-300 shadow-xl text-lg border-b-4 border-orange-800"
+        >
+          Fazer Orçamento
+        </a>
+      </div>
+    </section>
+
+    <section id="sobre" class="py-20 bg-white">
+      <div
+        class="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-12"
+      >
+        <div class="md:w-1/2">
+          <img
+            src="img/4.jpeg"
+            alt="Vista aérea da Eno Madeiras"
+            class="rounded-xl shadow-2xl w-full object-cover h-[400px] border-b-4 border-brand-orange"
+          />
+        </div>
+        <div class="md:w-1/2">
+          <h2
+            class="text-sm font-bold text-brand-yellow uppercase tracking-widest mb-2"
+          >
+            Nossa História
+          </h2>
+          <h3 class="text-3xl md:text-4xl font-bold text-brand-brown mb-6">
+            Tradição e Evolução desde 1997
+          </h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            A trajetória da Eno Madeiras começou na década de 70 nas estradas,
+            com o transporte de madeira do Norte do país. Em 1997, solidificamos
+            nossas raízes em Ibirubá, fundando o varejo de madeiras.
+          </p>
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            Hoje, com sede própria às margens da RS-223 e uma equipe de mais de
+            40 colaboradores, somos referência não apenas em madeiras nobres,
+            mas como um centro completo de materiais de construção e uma
+            construtora sólida.
+          </p>
+          <div class="flex items-center gap-4">
+            <div class="border-l-4 border-brand-orange pl-4">
+              <span class="block text-2xl font-bold text-brand-brown"
+                >+500</span
+              >
+              <span class="text-sm text-gray-500">Obras Executadas</span>
+            </div>
+            <div class="border-l-4 border-brand-yellow pl-4">
+              <span class="block text-2xl font-bold text-brand-brown"
+                >28 Anos</span
+              >
+              <span class="text-sm text-gray-500">De Experiência</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-brand-brown">
+            Nossas Especialidades
+          </h2>
+          <div class="w-20 h-1 bg-brand-orange mx-auto mt-4 rounded"></div>
+          <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+            Atuamos em três frentes principais para garantir a qualidade do
+            início ao fim do seu projeto.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-brand-orange group"
+          >
+            <div
+              class="text-brand-orange mb-6 group-hover:scale-110 transition duration-300"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-16 h-16 mx-auto"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-miterlimit="10"
+                  stroke-width="1.88"
+                >
+                  <circle cx="6.82" cy="17.18" r="5.32" />
+                  <circle cx="6.82" cy="17.18" r="2.35" />
+                  <path
+                    d="M20.94,10.59,10.59,20.94a5.32,5.32,0,0,0-7.53-7.53L13.41,3.06a5.32,5.32,0,0,1,7.53,7.53Z"
+                  />
+                  <line x1="9.35" y1="12.41" x2="12.79" y2="8.97" />
+                  <line x1="21.94" y1="4.36" x2="18.18" y2="8.12" />
+                  <line x1="13.73" y1="13.18" x2="17.06" y2="9.85" />
+                  <line x1="15.76" y1="5.41" x2="19.06" y2="2.12" />
+                </g>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-center mb-3 text-brand-brown">
+              Madeiras e Logística
+            </h3>
+            <p class="text-gray-600 text-center text-sm">
+              Especialistas em madeiras nobres, brutas e beneficiadas. Trazemos
+              a melhor matéria-prima diretamente da fonte.
+            </p>
+          </div>
+
+          <div
+            class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-brand-yellow group"
+          >
+            <div
+              class="text-brand-yellow mb-6 group-hover:scale-110 transition duration-300"
+            >
+              <svg
+                viewBox="0 0 32 32"
+                class="w-16 h-16 mx-auto"
+                fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M0 3v26h32V3H0zM24 5v4H8V5H24zM2 5h4v4H2V5zM2 11h13v4H2V11zM24 21H8v-4h16V21zM2 17h4v4H2V17zM2 27v-4h13v4H2zM30 27H17v-4h13V27zM30 21h-4v-4h4V21zM30 15H17v-4h13V15zM30 9h-4V5h4V9z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-center mb-3 text-brand-brown">
+              Materiais de Construção
+            </h3>
+            <p class="text-gray-600 text-center text-sm">
+              Do básico ao acabamento. Tijolo, areia, cimento, ferragens e tudo
+              o que você precisa para sua obra.
+            </p>
+          </div>
+
+          <div
+            class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-brand-orange group"
+          >
+            <div
+              class="text-brand-orange mb-6 group-hover:scale-110 transition duration-300"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-16 h-16 mx-auto"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-miterlimit="10"
+                  stroke-width="2"
+                >
+                  <line x1="4" y1="15.5" x2="4" y2="8.5" />
+                  <line x1="20" y1="8.5" x2="20" y2="15.5" />
+                  <polyline points="23 10.5 12 1.5 1 10.5" />
+                  <line x1="7" y1="14.5" x2="9" y2="14.5" />
+                  <line x1="11" y1="14.5" x2="13" y2="14.5" />
+                  <line x1="15" y1="14.5" x2="17" y2="14.5" />
+                  <line x1="7" y1="22.5" x2="9" y2="22.5" />
+                  <line x1="3" y1="22.5" x2="5" y2="22.5" />
+                  <line x1="11" y1="22.5" x2="13" y2="22.5" />
+                  <line x1="15" y1="22.5" x2="17" y2="22.5" />
+                  <line x1="19" y1="22.5" x2="21" y2="22.5" />
+                  <line x1="3" y1="18.5" x2="5" y2="18.5" />
+                  <line x1="19" y1="18.5" x2="21" y2="18.5" />
+                </g>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-center mb-3 text-brand-brown">
+              Construtora e Obras
+            </h3>
+            <p class="text-gray-600 text-center text-sm">
+              Execução de empreendimentos imobiliários e obras para terceiros
+              com gestão profissional de engenharia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <h2
+          class="text-3xl md:text-4xl font-bold text-center text-brand-brown mb-12"
+        >
+          Nossa Estrutura
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="h-64 overflow-hidden rounded-lg shadow-md group">
+            <img
+              src="img/1.jpeg"
+              alt="Galeria 1"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+            />
+          </div>
+          <div class="h-64 overflow-hidden rounded-lg shadow-md group">
+            <img
+              src="img/2.jpeg"
+              alt="Galeria 2"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+            />
+          </div>
+          <div class="h-64 overflow-hidden rounded-lg shadow-md group">
+            <img
+              src="img/3.jpeg"
+              alt="Galeria 3"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+            />
+          </div>
+          <div class="h-64 overflow-hidden rounded-lg shadow-md group">
+            <img
+              src="img/4.jpeg"
+              alt="Galeria 4"
+              class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="bg-gray-900 text-white">
+      <div class="flex flex-col lg:flex-row h-full">
+        <div class="lg:w-1/3 p-10 lg:p-16 flex flex-col justify-center">
+          <h2
+            class="text-3xl font-bold mb-8 border-b-4 border-brand-orange inline-block pb-2"
+          >
+            Contato
+          </h2>
+
+          <div class="space-y-6">
+            <div>
+              <p
+                class="text-xs text-brand-yellow uppercase font-bold tracking-wider mb-1"
+              >
+                Empresa
+              </p>
+              <p class="font-semibold text-lg">
+                SELMA MATERIAIS DE CONSTRUCAO LTDA
+              </p>
+              <p class="text-gray-400 text-sm">CNPJ: 05.637.253/0001-94</p>
+            </div>
+
+            <div>
+              <p
+                class="text-xs text-brand-yellow uppercase font-bold tracking-wider mb-1"
+              >
+                Endereço
+              </p>
+              <p class="text-gray-200">RS 223, KM 51 + 130 METROS, S/N</p>
+              <p class="text-gray-200">Bairro Esperança</p>
+              <p class="text-gray-200">Ibirubá - RS, 98.200-000</p>
+            </div>
+
+            <div>
+              <p
+                class="text-xs text-brand-yellow uppercase font-bold tracking-wider mb-1"
+              >
+                Contato
+              </p>
+              <a
+                href="mailto:contato@enomadeiras.com.br"
+                class="block text-gray-200 hover:text-brand-orange transition"
+                >contato@enomadeiras.com.br</a
+              >
+              <a
+                href="tel:+5554991120369"
+                class="block text-gray-200 hover:text-brand-orange transition font-bold mt-1"
+                >(54) 99112-0369</a
+              >
+            </div>
+          </div>
+
+          <a
+            href="https://wa.me/5554991120369"
+            class="mt-8 bg-brand-orange text-center text-white py-3 rounded hover:bg-orange-700 transition w-full font-bold shadow-lg"
+          >
+            Fale com um Vendedor
+          </a>
+        </div>
+
+        <div class="lg:w-2/3 h-[400px] lg:h-auto min-h-[500px]">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2082.0692046436507!2d-53.098901582616136!3d-28.6414767044123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94fd6629b1180943%3A0x9c284e6dac06fa87!2sEno%20Madeiras%20e%20Materiais%20de%20Constru%C3%A7%C3%A3o!5e0!3m2!1spt-BR!2sbr!4v1764180048341!5m2!1spt-BR!2sbr"
+            width="100%"
+            height="100%"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-black py-8 border-t border-gray-800 text-center">
+      <p class="text-gray-500 mb-2">
+        © 2025 Eno Madeiras e Materiais de Construção. Todos os direitos
+        reservados.
+      </p>
+      <button
+        onclick="toggleModal()"
+        class="text-sm text-gray-600 hover:text-brand-yellow underline decoration-dotted"
+      >
+        Política de Privacidade
+      </button>
+    </footer>
+
+    <div
+      id="modal"
+      class="fixed inset-0 bg-black bg-opacity-80 hidden z-50 flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-lg p-8 max-w-lg w-full relative border-t-4 border-brand-orange"
+      >
+        <button
+          onclick="toggleModal()"
+          class="absolute top-4 right-4 text-gray-500 hover:text-red-600 font-bold text-xl"
+        >
+          ×
+        </button>
+        <h2 class="text-2xl font-bold mb-4 text-brand-brown">
+          Política de Privacidade
+        </h2>
+        <p class="text-gray-600 mb-4 text-sm">
+          Este site é de caráter institucional e tem como objetivo apresentar os
+          serviços e produtos da Eno Madeiras e Materiais de Construção.
+        </p>
+        <p class="text-gray-600 mb-4 text-sm">
+          Não coletamos dados pessoais de navegação automaticamente. Quaisquer
+          informações fornecidas voluntariamente via WhatsApp ou e-mail serão
+          utilizadas estritamente para fins de atendimento comercial e
+          orçamentos.
+        </p>
+        <button
+          onclick="toggleModal()"
+          class="bg-brand-brown text-white px-6 py-2 rounded hover:opacity-90 w-full mt-4"
+        >
+          Entendi
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
